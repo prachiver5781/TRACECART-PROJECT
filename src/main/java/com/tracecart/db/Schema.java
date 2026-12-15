@@ -13,6 +13,12 @@ public class Schema {
             s.executeUpdate("CREATE TABLE IF NOT EXISTS claims (id INT PRIMARY KEY AUTO_INCREMENT, item_id INT NOT NULL, user_id INT NOT NULL, type VARCHAR(40) NOT NULL, reason TEXT NOT NULL, status VARCHAR(30) NOT NULL DEFAULT 'PENDING', CONSTRAINT fk_claims_item FOREIGN KEY(item_id) REFERENCES order_items(id), CONSTRAINT fk_claims_user FOREIGN KEY(user_id) REFERENCES users(id)) ENGINE=InnoDB");
             s.executeUpdate("CREATE TABLE IF NOT EXISTS recalls (id INT PRIMARY KEY AUTO_INCREMENT, batch_id INT UNIQUE NOT NULL, reason TEXT NOT NULL, status VARCHAR(30) NOT NULL DEFAULT 'PENDING', CONSTRAINT fk_recalls_batch FOREIGN KEY(batch_id) REFERENCES batches(id)) ENGINE=InnoDB");
 
+            // Keep older databases compatible with product catalogue queries.
+            // Existing product rows are preserved; legacy rows receive a neutral category.
+            if (!hasColumn(c, "products", "category")) {
+                s.executeUpdate("ALTER TABLE products ADD COLUMN category VARCHAR(100) NOT NULL DEFAULT 'General'");
+            }
+
             // Keeps older TraceCart MySQL databases compatible with the recall status feature.
             if (!hasColumn(c, "recalls", "status")) {
                 s.executeUpdate("ALTER TABLE recalls ADD COLUMN status VARCHAR(30) NOT NULL DEFAULT 'PENDING'");
