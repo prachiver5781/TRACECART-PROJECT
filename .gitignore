@@ -1,6 +1,5 @@
 target/
-*.db
-*.db-shm
-*.db-wal
-.idea/
+data/*.db
 .vscode/
+.idea/
+*.iml
