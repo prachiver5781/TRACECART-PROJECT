@@ -1,7 +1,10 @@
 package com.tracecart.model;
 
-/**
- * Ruhani's module: represents a customer's return/replacement request.
- */
 public class ReturnRequest {
+    private int id, itemId;
+    private String type, reason, status;
+    public ReturnRequest(int id,int itemId,String type,String reason,String status){this.id=id;this.itemId=itemId;this.type=type;this.reason=reason;this.status=status;}
+    public int getId(){return id;}
+    public String getStatus(){return status;}
+    public String toString(){return "Claim #"+id+" | Item #"+itemId+" | "+type+" | "+status+" | "+reason;}
 }

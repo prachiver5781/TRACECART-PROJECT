@@ -1,8 +1,6 @@
 package com.tracecart.model;
-
-/**
- * Ruhani's module: represents a product batch recall.
- * Add fields and constructors after confirming the project's database schema.
- */
 public class Recall {
+ private int id,batchId;private String reason,status;
+ public Recall(int id,int batchId,String reason,String status){this.id=id;this.batchId=batchId;this.reason=reason;this.status=status;}
+ public String toString(){return id+" | "+batchId+" | "+reason+" | "+status;}
 }
